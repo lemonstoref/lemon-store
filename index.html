@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lemon Store 🍋</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#111;
+color:white;
+}
+
+header{
+background:linear-gradient(135deg,#d9ff00,#fff200);
+color:black;
+padding:40px;
+text-align:center;
+}
+
+header h1{
+font-size:50px;
+}
+
+header p{
+font-weight:bold;
+margin-top:10px;
+}
+
+.info{
+padding:20px;
+text-align:center;
+background:#1a1a1a;
+}
+
+.info h2{
+color:#d9ff00;
+margin-bottom:10px;
+}
+
+.discord-btn{
+display:inline-block;
+margin-top:15px;
+padding:12px 25px;
+background:#5865F2;
+color:white;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+}
+
+.social{
+margin-top:15px;
+line-height:1.8;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:30px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1f1f1f;
+padding:20px;
+border-radius:15px;
+border:2px solid #d9ff00;
+}
+
+.card h3{
+color:#d9ff00;
+margin-bottom:10px;
+}
+
+.price{
+font-size:22px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.buy-btn{
+width:100%;
+padding:12px;
+border:none;
+background:#d9ff00;
+color:black;
+font-weight:bold;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+}
+
+.buy-btn:hover{
+background:white;
+}
+
+.cart{
+margin-top:50px;
+background:#1a1a1a;
+padding:20px;
+border-radius:15px;
+}
+
+.cart h2{
+color:#d9ff00;
+margin-bottom:15px;
+}
+
+textarea{
+width:100%;
+height:200px;
+padding:10px;
+border:none;
+border-radius:10px;
+resize:none;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+margin-top:15px;
+flex-wrap:wrap;
+}
+
+.buttons button{
+padding:12px 20px;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.copy{
+background:#d9ff00;
+color:black;
+}
+
+.clear{
+background:#ff4444;
+color:white;
+}
+
+footer{
+margin-top:50px;
+padding:30px;
+text-align:center;
+background:#1a1a1a;
+}
+
+footer h3{
+color:#d9ff00;
+margin-bottom:10px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>🍋 Lemon Store</h1>
+<p>Marretas de Flee The Facility</p>
+</header>
+
+<section class="info">
+<h2>🍋 Sobre nós</h2>
+
+<p>✅ Loja criada em 13/06/2026</p>
+<p>✅ Mais de 30 vendas realizadas</p>
+<p>✅ Loja confiável</p>
+<p>✅ Ótimo atendimento</p>
+
+<a class="discord-btn"
+href="https://discord.gg/3SwXvkJJz"
+target="_blank">
+Entrar no Discord
+</a>
+
+<div class="social">
+<p>📱 TikTok: @lemonstoref</p>
+<p>📸 Instagram: @lemonstoreftf</p>
+</div>
+</section>
+
+<div class="container">
+
+<h2 style="text-align:center;color:#d9ff00;margin-bottom:30px;">
+🛒 Catálogo
+</h2>
+
+<div class="products" id="products"></div>
+
+<div class="cart">
+
+<h2>🛒 Carrinho</h2>
+
+<p>
+Copie o carrinho e nos mande no TikTok ou Instagram.
+</p>
+
+<textarea id="cart" readonly></textarea>
+
+<div class="buttons">
+<button class="copy" onclick="copyCart()">
+📋 Copiar Carrinho
+</button>
+
+<button class="clear" onclick="clearCart()">
+🗑️ Excluir Carrinho
+</button>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+<h3>🍋 Lemon Store</h3>
+<p>Obrigado pela preferência!</p>
+</footer>
+
+<script>
+
+const products = [
+
+["Ancestral Trident","0,50"],
+["Ancient Trident","0,50"],
+["Mystical Trident","1,00"],
+["Autumn Scarecrow","1,00"],
+["Autumn Lamp","1,00"],
+["Fall Wheelbarrow","1,00"],
+["Roasted Turkey","0,70"],
+["Autumn Tent","0,70"],
+["Devilish Candle","9,00"],
+["Cornucopia","0,50"],
+["Fall Harvester","0,50"],
+["Toasted Marsmallow","0,60"],
+["Cranberry Barrel","0,75"],
+["Spring World","2,50"],
+["Fall Foliage","0,70"],
+["Autumn Foliage","0,50"],
+["Vineyard","0,45"],
+["Barn","0,25"],
+["Scarf","0,25"],
+["Haybale","0,25"],
+["Bluesteel","0,45"],
+["Wheat Field","0,45"],
+["Corn Crops","0,50"],
+["Sakura","0,70"],
+["Cherry Pie","1,70"],
+["Unicorn Starlight","0,50"],
+["Haystack","0,44"],
+["Vibrant Leaves","0,35"],
+["Cinnamon Latte","0,15"],
+["Leaves N' Acorns","0,15"],
+["Candy Egg","0,15"]
+
+];
+
+const productContainer =
+document.getElementById("products");
+
+products.forEach(item=>{
+
+const card=document.createElement("div");
+
+card.className="card";
+
+card.innerHTML=`
+<h3>${item[0]}</h3>
+<div class="price">R$ ${item[1]}</div>
+<button class="buy-btn"
+onclick="addToCart('${item[0]}','${item[1]}')">
+Comprar
+</button>
+`;
+
+productContainer.appendChild(card);
+
+});
+
+function addToCart(name,price){
+
+const cart=
+document.getElementById("cart");
+
+cart.value +=
+`${name} - R$ ${price}\n`;
+
+}
+
+function copyCart(){
+
+const cart=
+document.getElementById("cart");
+
+navigator.clipboard.writeText(cart.value);
+
+alert("Carrinho copiado!");
+
+}
+
+function clearCart(){
+
+document.getElementById("cart").value="";
+
+}
+
+</script>
+
+</body>
+  </html>
